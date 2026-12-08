@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f766e">
+<title>YASSER SAVINGS</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:#17212b;background:#f2f7f6}
+*{box-sizing:border-box}
+body{margin:0;padding:22px 14px 40px}
+main{max-width:520px;margin:auto}
+header{text-align:center;margin:8px 0 20px}
+header .mark{font-size:38px}
+h1{font-size:25px;margin:4px 0;color:#0f766e}
+.sub{color:#64748b;font-size:14px}
+.card{background:#fff;border:1px solid #e1e9e7;border-radius:20px;padding:18px;margin:13px 0;box-shadow:0 5px 18px #1232}
+label{display:block;font-weight:650;margin:12px 0 7px}
+input{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:12px;font-size:17px;background:#fff;color:#17212b}
+button{border:0;border-radius:12px;padding:13px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.primary{width:100%;background:#0f766e;color:#fff;margin-top:12px}
+.secondary{background:#e6f3f1;color:#0f766e}
+.danger{background:#fff0f0;color:#b42318}
+.amount{font-size:34px;font-weight:800;color:#0f766e;margin:3px 0}
+.muted{color:#64748b;font-size:13px}
+.bar{height:13px;background:#e8efee;border-radius:20px;overflow:hidden;margin:12px 0}
+.fill{height:100%;width:0;background:#10a37f;border-radius:20px;transition:width .25s}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.stat{background:#f4f8f7;padding:12px;border-radius:13px}
+.stat strong{display:block;font-size:19px;margin-top:4px}
+.row{display:flex;gap:9px;align-items:center}
+.row>*{flex:1}
+.quick{display:flex;gap:8px;margin-top:9px}
+.quick button{flex:1;padding:10px 5px;background:#edf5f4;color:#0f766e}
+ul{list-style:none;padding:0;margin:8px 0 0}
+li{display:flex;justify-content:space-between;gap:10px;padding:11px 2px;border-bottom:1px solid #edf0f0}
+li:last-child{border-bottom:0}
+.plus{color:#0f766e;font-weight:750}
+.actions{display:flex;gap:9px;margin-top:12px}
+.actions button{flex:1}
+.note{line-height:1.7}
+@media(min-width:480px){body{padding-top:35px}}
+</style>
+
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:#f7f0ff;background:#10051f}
+html{min-height:100%;background:#10051f}
+body{
+  min-height:100vh;margin:0;padding:28px 14px 48px;overflow-x:hidden;
+  color:#f7f0ff;
+  background:
+    radial-gradient(ellipse at 15% 5%,rgba(168,85,247,.28),transparent 38%),
+    radial-gradient(ellipse at 90% 30%,rgba(109,40,217,.25),transparent 35%),
+    linear-gradient(145deg,#10051f 0%,#1b0b35 48%,#090414 100%);
+}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:540px;margin:auto}
+header{text-align:center;margin:10px 0 24px}
+header .mark{
+ display:inline-grid;place-items:center;width:86px;height:86px;border-radius:26px;
+ font-size:45px;background:linear-gradient(145deg,#c084fc,#6d28d9 65%,#3b0764);
+ box-shadow:inset 4px 4px 10px #ffffff55,inset -7px -8px 14px #26004499,0 15px 35px #a855f766;
+ transform:perspective(500px) rotateX(8deg);cursor:pointer;transition:.25s;
+}
+header .mark:hover{transform:perspective(500px) rotateX(0) scale(1.12) rotate(5deg);filter:brightness(1.2)}
+h1{font-size:29px;margin:12px 0 5px;color:#e9d5ff;text-shadow:0 0 18px #c084fc}
+.sub,.muted{color:#c4b5d8}
+.card{
+ background:linear-gradient(145deg,rgba(57,29,91,.92),rgba(26,11,47,.96));
+ border:1px solid #a855f766;border-radius:22px;padding:19px;margin:15px 0;
+ box-shadow:10px 12px 25px #05000d99,inset 1px 1px 0 #ffffff20,inset -2px -2px 8px #00000055;
+ backdrop-filter:blur(10px);transition:transform .25s,box-shadow .25s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:12px 18px 32px #05000dcc,0 0 20px #9333ea33}
+h3{color:#f3e8ff}
+label{color:#e9d5ff}
+input{width:100%;padding:13px;border:1px solid #a78bfa;border-radius:13px;font-size:17px;background:#180b2c;color:#fff;outline:none}
+input:focus{border-color:#e9d5ff;box-shadow:0 0 0 3px #a855f744}
+button{
+ border:1px solid #d8b4fe55;border-radius:13px;padding:13px 16px;font-size:16px;font-weight:750;
+ cursor:pointer;color:#fff;background:linear-gradient(145deg,#a855f7,#6b21a8);
+ box-shadow:5px 6px 0 #3b0764,0 10px 20px #0005,inset 1px 1px 0 #ffffff55;
+ transition:transform .12s,filter .2s,box-shadow .12s;position:relative;top:0
+}
+button:hover{filter:brightness(1.18);transform:translateY(-2px);box-shadow:5px 8px 0 #3b0764,0 14px 24px #0007}
+button:active{top:4px;transform:translateY(2px);box-shadow:1px 2px 0 #3b0764}
+.primary{width:100%;background:linear-gradient(135deg,#c084fc,#7e22ce 60%,#581c87);color:#fff;margin-top:12px}
+.secondary{background:linear-gradient(135deg,#6d28d9,#4c1d95);color:#fff}
+.danger{background:linear-gradient(135deg,#9f1239,#6b102e);color:#fff}
+.amount{font-size:36px;font-weight:850;color:#e9d5ff;margin:4px 0;text-shadow:0 0 18px #c084fc88}
+.bar{height:15px;background:#10051f;border:1px solid #a78bfa66;border-radius:20px;overflow:hidden;margin:14px 0;box-shadow:inset 0 3px 7px #0009}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#7e22ce,#c084fc,#f0abfc);border-radius:20px;transition:width .45s;box-shadow:0 0 16px #d8b4fe}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.stat{background:linear-gradient(145deg,#4c1d6599,#241039);padding:13px;border-radius:15px;border:1px solid #c084fc44;box-shadow:inset 1px 1px 0 #ffffff16}
+.stat strong{display:block;font-size:19px;margin-top:4px;color:#f5d0fe}
+.quick{display:flex;gap:8px;margin-top:9px}
+.quick button{flex:1;padding:10px 5px;background:linear-gradient(145deg,#7e22ce,#4c1d95);color:#fff}
+ul{list-style:none;padding:0;margin:8px 0 0}
+li{display:flex;justify-content:space-between;gap:10px;padding:11px 2px;border-bottom:1px solid #c084fc33}
+li:last-child{border-bottom:0}
+.plus{color:#d8b4fe;font-weight:800}
+.note{line-height:1.8;color:#bda9d2}
+.actions{display:flex;gap:9px;margin-top:12px}
+.actions button{flex:1}
+.snow-toggle{
+ position:fixed;z-index:5;left:16px;bottom:16px;width:54px;height:54px;border-radius:50%;
+ font-size:23px;padding:0;background:linear-gradient(145deg,#e9d5ff,#7e22ce);color:#2e1047;
+ box-shadow:0 8px 25px #a855f799,4px 5px 0 #3b0764
+}
+.spark{
+ position:fixed;z-index:8;pointer-events:none;font-size:22px;animation:pop .8s ease-out forwards;
+ text-shadow:0 0 12px #e9d5ff
+}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}25%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.8) rotate(35deg)}}
+@media(max-width:420px){.amount{font-size:30px}.card{padding:16px}}
+</style>
+
+
+<style>
+#nameGate{
+ position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;
+ background:radial-gradient(circle at 50% 15%,#6b21a866,transparent 45%),
+ linear-gradient(145deg,#10051f,#1b0b35 55%,#090414);
+}
+#nameGate.hidden{display:none}
+.gate-panel{
+ width:min(100%,440px);padding:30px 24px;text-align:center;border-radius:26px;
+ background:linear-gradient(145deg,rgba(57,29,91,.98),rgba(19,7,36,.99));
+ border:1px solid #c084fc88;box-shadow:0 25px 70px #000b, inset 1px 1px 0 #ffffff30;
+}
+.gate-icon{font-size:54px;filter:drop-shadow(0 0 18px #c084fc);margin-bottom:8px}
+.gate-panel h2{color:#f3e8ff;margin:5px 0 8px;font-size:26px}
+.gate-panel p{color:#d8c6e9;line-height:1.7;margin:0 0 18px}
+.gate-panel label{display:block;text-align:right;color:#f3e8ff;margin:12px 0 6px;font-weight:700}
+.gate-panel input{width:100%;padding:14px;border-radius:13px;border:1px solid #a78bfa;background:#160a29;color:#fff;font-size:16px}
+.gate-panel input:focus{outline:2px solid #c084fc;outline-offset:2px}
+.gate-panel button{width:100%;margin-top:18px}
+#gateError{min-height:22px;color:#fda4af;font-size:13px;margin-top:8px}
+#welcomeName{color:#e9d5ff;font-weight:800;text-shadow:0 0 12px #c084fc}
+</style>
+
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<button class="snow-toggle" id="snowToggle" type="button" title="تشغيل أو إيقاف الثلج" aria-label="تشغيل أو إيقاف الثلج">❄</button>
+
+<div id="nameGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+ <form class="gate-panel" id="nameForm">
+  <div class="gate-icon">💜</div>
+  <h2 id="gateTitle">مرحباً بك في YASSER SAVINGS</h2>
+  <p>قبل الدخول إلى الموقع، يرجى كتابة اسمك ولقبك.</p>
+  <label for="visitorFirst">الاسم</label>
+  <input id="visitorFirst" type="text" maxlength="40" autocomplete="given-name" placeholder="اكتب اسمك" required>
+  <label for="visitorLast">اللقب</label>
+  <input id="visitorLast" type="text" maxlength="40" autocomplete="family-name" placeholder="اكتب لقبك" required>
+  <button class="primary" type="submit">الدخول إلى الموقع ✨</button>
+  <div id="gateError" aria-live="polite"></div>
+ </form>
+</div>
+
+<main>
+<header>
+  <div class="mark">💰</div>
+  <h1>YASSER SAVINGS</h1>
+  <div class="sub">متتبع مدخراتي الشخصي</div>
+  <div class="sub" style="margin-top:7px">أهلاً <span id="welcomeName"></span> 💜</div>
+</header>
+
+<section class="card">
+  <div class="muted">مدخراتي الحالية</div>
+  <div class="amount" id="saved">0 دج</div>
+  <div class="muted" id="goalText">من أصل 30,000 دج</div>
+  <div class="bar"><div class="fill" id="progress"></div></div>
+  <div class="muted" id="percent">0% من الهدف</div>
+  <div class="stats">
+    <div class="stat"><span class="muted">المبلغ المتبقي</span><strong id="remaining">30,000 دج</strong></div>
+    <div class="stat"><span class="muted">عدد الإضافات</span><strong id="count">0</strong></div>
+  </div>
+</section>
+
+<section class="card">
+  <h3 style="margin:0 0 8px">إضافة مبلغ جديد</h3>
+  <label for="amount">المبلغ بالدينار الجزائري</label>
+  <input id="amount" type="number" min="1" step="1" inputmode="numeric" placeholder="مثلاً 100">
+  <div class="quick">
+    <button type="button" data-value="100">+100</button>
+    <button type="button" data-value="200">+200</button>
+    <button type="button" data-value="500">+500</button>
+  </div>
+  <button class="primary" id="add">إضافة إلى مدخراتي</button>
+</section>
+
+<section class="card">
+  <h3 style="margin:0 0 8px">تحديد الهدف</h3>
+  <label for="goal">هدفي المالي (دج)</label>
+  <input id="goal" type="number" min="1" step="1" inputmode="numeric" value="30000">
+  <button class="primary" id="saveGoal">حفظ الهدف</button>
+</section>
+
+<section class="card">
+  <div class="row">
+    <h3 style="margin:0">سجل الإضافات</h3>
+    <span class="muted" id="historyCount" style="text-align:left">0 عملية</span>
+  </div>
+  <ul id="history"><li class="muted">لم تضف أي مبلغ بعد.</li></ul>
+  <div class="actions">
+    <button class="secondary" id="export">تنزيل السجل</button>
+    <button class="danger" id="reset">مسح البيانات</button>
+  </div>
+</section>
+<p class="muted note">خصوصيتك: تُحفظ البيانات في هذا المتصفح على هذا الجهاز فقط. لا تُرسل إلى أي جهة. إذا مسحت بيانات المتصفح أو غيّرت الهاتف فقد تفقد السجل؛ استخدم «تنزيل السجل» للاحتفاظ بنسخة.</p>
+</main>
+<script>
+const KEY='yasser_savings_v1';
+let state={goal:30000,entries:[]};
+try{const old=JSON.parse(localStorage.getItem(KEY));if(old&&Array.isArray(old.entries)){state={goal:Number(old.goal)||30000,entries:old.entries};}}catch(e){}
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('en-US')+' دج';
+function persist(){localStorage.setItem(KEY,JSON.stringify(state));render();}
+function total(){return state.entries.reduce((s,e)=>s+Number(e.amount||0),0);}
+function render(){
+ const sum=total(),goal=Math.max(1,Number(state.goal)||30000),left=Math.max(0,goal-sum),pct=Math.min(100,sum/goal*100);
+ $('saved').textContent=fmt(sum);$('goalText').textContent='من أصل '+fmt(goal);
+ $('remaining').textContent=fmt(left);$('count').textContent=state.entries.length;
+ $('percent').textContent=pct.toFixed(1)+'% من الهدف';$('progress').style.width=pct+'%';
+ $('goal').value=state.goal;$('historyCount').textContent=state.entries.length+' عملية';
+ const list=$('history');list.innerHTML='';
+ if(!state.entries.length){const li=document.createElement('li');li.className='muted';li.textContent='لم تضف أي مبلغ بعد.';list.append(li);}
+ [...state.entries].reverse().forEach((e,i)=>{
+  const li=document.createElement('li'),left=document.createElement('span'),right=document.createElement('span');
+  left.textContent=e.date||'إضافة';right.textContent='+'+fmt(e.amount);right.className='plus';li.append(left,right);list.append(li);
+ });
+ if(sum>=goal){$('percent').textContent='🎉 وصلت إلى هدفك!';}
+}
+$('add').addEventListener('click',()=>{
+ const n=Math.floor(Number($('amount').value)),left=Math.max(0,state.goal-total());
+ if(!Number.isFinite(n)||n<=0){alert('اكتب مبلغاً صحيحاً أكبر من صفر.');return;}
+ if(left<=0){alert('لقد وصلت إلى هدفك بالفعل!');return;}
+ const actual=Math.min(n,left);
+ state.entries.push({amount:actual,date:new Date().toLocaleDateString('ar-DZ')});
+ $('amount').value='';persist();
+ if(actual<n)alert('تمت إضافة المبلغ المتبقي فقط حتى لا يتجاوز ادخارك الهدف.');
+});
+document.querySelectorAll('[data-value]').forEach(b=>b.addEventListener('click',()=>{$('amount').value=b.dataset.value;}));
+$('saveGoal').addEventListener('click',()=>{
+ const n=Math.floor(Number($('goal').value));
+ if(!Number.isFinite(n)||n<=0){alert('اكتب هدفاً صحيحاً أكبر من صفر.');return;}
+ state.goal=n;persist();
+});
+$('reset').addEventListener('click',()=>{
+ if(confirm('هل تريد مسح كل سجل المدخرات والبدء من جديد؟')){state={goal:30000,entries:[]};persist();}
+});
+$('export').addEventListener('click',()=>{
+ const lines=['التاريخ,المبلغ (دج)',...state.entries.map(e=>`${e.date},${e.amount}`),'المجموع,'+total(),'الهدف,'+state.goal];
+ const blob=new Blob(['\ufeff'+lines.join('\n')],{type:'text/csv;charset=utf-8'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='yasser-savings.csv';a.click();URL.revokeObjectURL(url);
+});
+render();
+</script>
+
+<script>
+(() => {
+  const canvas = document.getElementById('snow');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let flakes = [];
+  let active = true;
+  const resize = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(innerWidth * dpr);
+    canvas.height = Math.floor(innerHeight * dpr);
+    canvas.style.width = innerWidth + 'px';
+    canvas.style.height = innerHeight + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    flakes = Array.from({length: Math.min(100, Math.floor(innerWidth / 9))}, () => ({
+      x: Math.random()*innerWidth, y: Math.random()*innerHeight,
+      r: 1+Math.random()*3, speed: .35+Math.random()*1.15,
+      drift: (Math.random()-.5)*.6, alpha: .35+Math.random()*.6
+    }));
+  };
+  function draw(){
+    ctx.clearRect(0,0,innerWidth,innerHeight);
+    if(active){
+      for(const f of flakes){
+        ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+        ctx.fillStyle=`rgba(245,230,255,${f.alpha})`;ctx.shadowBlur=9;ctx.shadowColor='#d8b4fe';ctx.fill();
+        f.y+=f.speed;f.x+=f.drift+Math.sin(f.y/45)*.25;
+        if(f.y>innerHeight+8){f.y=-8;f.x=Math.random()*innerWidth;}
+        if(f.x<0)f.x=innerWidth;if(f.x>innerWidth)f.x=0;
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  resize();window.addEventListener('resize',resize);draw();
+  document.getElementById('snowToggle')?.addEventListener('click', e=>{
+    active=!active;e.currentTarget.textContent=active?'❄':'✦';
+    burst(e.clientX,e.clientY);
+  });
+  function burst(x,y){
+    const symbols=['✦','✧','❄','💜','✨'];
+    for(let i=0;i<15;i++){
+      const s=document.createElement('span');s.className='spark';
+      s.textContent=symbols[i%symbols.length];
+      s.style.left=x+'px';s.style.top=y+'px';
+      const a=Math.PI*2*i/15,dist=55+Math.random()*65;
+      s.style.setProperty('--dx',Math.cos(a)*dist+'px');
+      s.style.setProperty('--dy',Math.sin(a)*dist+'px');
+      document.body.appendChild(s);setTimeout(()=>s.remove(),850);
+    }
+  }
+  document.addEventListener('click',e=>{
+    if(e.target.closest('button,.mark')) burst(e.clientX,e.clientY);
+  });
+  document.querySelector('.mark')?.setAttribute('title','اضغط لرؤية التأثيرات');
+})();
+</script>
+
+
+<script>
+(() => {
+ const gate=document.getElementById('nameGate');
+ const form=document.getElementById('nameForm');
+ const first=document.getElementById('visitorFirst');
+ const last=document.getElementById('visitorLast');
+ const error=document.getElementById('gateError');
+ const savedName=sessionStorage.getItem('yasser_visitor_name');
+ if(savedName){
+   gate.classList.add('hidden');
+   document.getElementById('welcomeName').textContent=savedName;
+ } else {
+   first.focus();
+ }
+ form.addEventListener('submit',e=>{
+   e.preventDefault();
+   const f=first.value.trim(),l=last.value.trim();
+   if(!f||!l){error.textContent='يرجى كتابة الاسم واللقب قبل الدخول.';return;}
+   const full=(f+' '+l).replace(/\s+/g,' ');
+   sessionStorage.setItem('yasser_visitor_name',full);
+   document.getElementById('welcomeName').textContent=full;
+   gate.classList.add('hidden');
+ });
+})();
+</script>
+
+</body>
+</html>
